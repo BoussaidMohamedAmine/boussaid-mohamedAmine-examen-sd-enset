@@ -1,0 +1,15 @@
+services:
+  axonserver:
+    image: docker.axoniq.io/axoniq/axonserver
+    environment:
+      - AXONIQ_AXONSERVER_STANDALONE=true
+    ports:
+      - '8024:8024'
+      - '8124:8124'
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+
+volumes:
+  axon-data:
+  axon-events:
