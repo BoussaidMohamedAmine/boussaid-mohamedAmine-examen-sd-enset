@@ -33,9 +33,11 @@ public class AiAgent {
                 .build();
     }
 
-    public String chat(Prompt query, String conversationId) {
-        return chatClient.prompt(query)
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
+    public String chat(String userText, String conversationId) {
+        String cid = (conversationId == null || conversationId.isBlank()) ? "default" : conversationId;
+        return chatClient.prompt()
+                .user(userText)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, cid))
                 .call()
                 .content();
     }

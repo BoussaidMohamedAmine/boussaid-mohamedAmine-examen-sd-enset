@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
+
 @RestController
 public class ChatbotController {
 
@@ -17,9 +19,9 @@ public class ChatbotController {
         this.aiAgent = aiAgent;
     }
 
-    /** Réservé aux administrateurs ; chaque utilisateur a sa propre mémoire de conversation. */
+
     @GetMapping(value = "/chat", produces = MediaType.TEXT_PLAIN_VALUE)
-    public String chat(@RequestParam(name = "query", defaultValue = "Bonjour") Prompt query) {
+    public String chat(@RequestParam(name = "query", defaultValue = "Bonjour") String query) {
         String conversationId = "chatbot";
         return aiAgent.chat(query, conversationId);
     }
